@@ -1,23 +1,20 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/i18n";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+  const { language } = useLanguage();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <Layout>
+      <section className="container flex min-h-[60vh] flex-col items-start justify-center py-20">
+        <p className="mb-5 text-xs uppercase tracking-[0.28em] text-primary">404</p>
+        <h1 className="font-display text-4xl font-light md:text-6xl">{language === "de" ? "Diese Seite ist nicht erreichbar." : "This page could not be found."}</h1>
+        <p className="mt-6 max-w-xl text-muted-foreground">{language === "de" ? "Der aufgerufene Inhalt ist nicht mehr Teil unseres öffentlichen Angebots oder die Adresse ist nicht korrekt." : "This content is no longer part of our public offering or the address is incorrect."}</p>
+        <Button asChild className="mt-8 rounded-full"><Link to="/"><ArrowLeft />{language === "de" ? "Zur Startseite" : "Back to homepage"}</Link></Button>
+      </section>
+    </Layout>
   );
 };
 

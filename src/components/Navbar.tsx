@@ -1,149 +1,110 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/7c8eae15-1470-48a0-8ceb-1ddf732aef62.png";
 
-
-const navItems = [
-  { label: "Startseite", href: "/" },
-  {
-    label: "Smart Tools",
-    children: [
-      { label: "Grundrissheld", href: "/grundrissheld" },
-      { label: "Förder-Held", href: "/foerder-held", badge: "Bald verfügbar" },
-      { label: "Individuelle Tools", href: "/individuelle-tools" },
-    ],
-  },
-  {
-    label: "Immobilien-Services",
-    children: [
-      { label: "Grundriss & BGF", href: "/grundriss-service" },
-      { label: "3D-360°-Tour", href: "/3d-tour" },
-      { label: "Immobilien-Website", href: "/immobilien-website" },
-    ],
-  },
-  { label: "Smart Tools testen", href: "/grundrissheld" },
-  { label: "Kontakt", href: "/kontakt" },
-];
+const navigation = {
+  de: [
+    { label: "Start", href: "/" },
+    { label: "Virtuelle Rundgänge", href: "/virtuelle-rundgaenge" },
+    { label: "Premium-Websites", href: "/premium-websites" },
+    { label: "Google-Unternehmensprofile", href: "/google-unternehmensprofile" },
+    { label: "Referenzen", href: "/referenzen" },
+    { label: "Über uns", href: "/ueber-uns" },
+  ],
+  en: [
+    { label: "Home", href: "/" },
+    { label: "Virtual tours", href: "/virtuelle-rundgaenge" },
+    { label: "Premium websites", href: "/premium-websites" },
+    { label: "Google Business Profiles", href: "/google-unternehmensprofile" },
+    { label: "Showcase", href: "/referenzen" },
+    { label: "About us", href: "/ueber-uns" },
+  ],
+};
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const { language, setLanguage } = useLanguage();
+  const items = navigation[language];
+
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  const languageSwitch = (
+    <div className="flex items-center border border-border text-xs" aria-label="Sprache wählen">
+      {(["de", "en"] as const).map((item) => (
+        <button
+          key={item}
+          onClick={() => setLanguage(item)}
+          className={cn("px-2.5 py-1.5 uppercase tracking-wider transition-colors", language === item ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}
+          aria-pressed={language === item}
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="container flex h-20 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="smartimmo.solutions Logo" className="h-28 w-auto object-contain" />
+    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-lg">
+      <div className="container flex h-24 items-center justify-between gap-4">
+        <Link to="/" aria-label="smartimmo.solutions – Startseite" className="shrink-0">
+          <img src={logo} alt="smartimmo.solutions" className="-my-2 h-28 w-auto max-w-[210px] object-contain" />
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) =>
-            item.children ? (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => setOpenDropdown(item.label)}
-                onMouseLeave={() => setOpenDropdown(null)}
-              >
-                <button className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-                  {item.label}
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </button>
-                {openDropdown === item.label && (
-                  <div className="absolute left-0 top-full w-56 rounded-lg border bg-card p-2 shadow-lg">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        to={child.href}
-                        className={cn(
-                          "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground",
-                          location.pathname === child.href
-                            ? "bg-accent text-accent-foreground font-medium"
-                            : "text-muted-foreground"
-                        )}
-                      >
-                        {child.label}
-                        {child.badge && (
-                          <Badge variant="default" className="text-[10px] px-1.5 py-0 leading-4">
-                            {child.badge}
-                          </Badge>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                key={item.href}
-                to={item.href!}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-foreground",
-                  location.pathname === item.href
-                    ? "text-primary"
-                    : "text-muted-foreground"
-                )}
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Hauptnavigation">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              to={item.href}
+              className={cn(
+                "whitespace-nowrap text-[13px] font-medium transition-colors hover:text-primary",
+                location.pathname === item.href ? "text-primary" : "text-foreground/75",
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 xl:flex">
+          {languageSwitch}
+          <Button asChild size="sm" className="rounded-full px-5">
+            <Link to="/kontakt">{language === "de" ? "Projekt anfragen" : "Enquire now"}<ArrowUpRight /></Link>
+          </Button>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="lg:hidden rounded-md p-2 text-muted-foreground hover:text-foreground"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-3 xl:hidden">
+          {languageSwitch}
+          <button
+            className="p-2 text-foreground"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
+          >
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="border-t bg-background lg:hidden">
-          <div className="container py-4 space-y-1">
-            {navItems.map((item) =>
-              item.children ? (
-                <div key={item.label} className="space-y-1">
-                  <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {item.label}
-                  </p>
-                  {item.children.map((child) => (
-                    <Link
-                      key={child.href}
-                      to={child.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2 rounded-md px-6 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                    >
-                      {child.label}
-                      {child.badge && (
-                        <Badge variant="default" className="text-[10px] px-1.5 py-0 leading-4">
-                          {child.badge}
-                        </Badge>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <Link
-                  key={item.href}
-                  to={item.href!}
-                  onClick={() => setMobileOpen(false)}
-                  className="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
+        <nav id="mobile-navigation" className="border-t bg-background xl:hidden" aria-label="Mobile Navigation">
+          <div className="container flex flex-col py-5">
+            {items.map((item, index) => (
+              <Link key={item.href} to={item.href} className="flex items-center justify-between border-b py-4 text-lg font-light">
+                <span>{item.label}</span><span className="text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
+              </Link>
+            ))}
+            <Button asChild className="mt-6 rounded-full">
+              <Link to="/kontakt">{language === "de" ? "Projekt anfragen" : "Enquire now"}<ArrowUpRight /></Link>
+            </Button>
           </div>
-        </div>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }

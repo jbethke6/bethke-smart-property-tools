@@ -1,250 +1,199 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Layout } from "@/components/Layout";
+import { SEO } from "@/components/SEO";
+import { Reveal } from "@/components/Reveal";
+import { TourEmbed } from "@/components/TourEmbed";
 import { Button } from "@/components/ui/button";
-import { ServiceCard } from "@/components/ServiceCard";
-import { Calculator, Search, Wrench, PenTool, Camera, Globe, ArrowRight, ExternalLink } from "lucide-react";
-import heroImage from "@/assets/hero-workspace.jpg";
-import tourImage from "@/assets/tour-3d.jpg";
-import websiteImage from "@/assets/website-service.jpg";
+import { useLanguage } from "@/lib/i18n";
+import heroAsset from "@/assets/hero-resort.jpg.asset.json";
+import tourAsset from "@/assets/interior-tour.jpg.asset.json";
+import webAsset from "@/assets/architecture-web.jpg.asset.json";
+import googleAsset from "@/assets/hotel-google.jpg.asset.json";
+
+const content = {
+  de: {
+    seoTitle: "3D-Touren & Premium-Websites",
+    seoDescription: "Hochwertige 3D- und 360°-Rundgänge, Premium-Websites und Google-Unternehmensprofile für Hotels, Immobilien und außergewöhnliche Orte.",
+    eyebrow: "Digitale Inszenierung außergewöhnlicher Orte",
+    heroTitle: "Außergewöhnliche Orte verdienen eine außergewöhnliche digitale Präsenz.",
+    heroText: "Wir verbinden virtuelle Rundgänge, individuelle Websites und lokale Sichtbarkeit zu einem digitalen Auftritt, der die Qualität Ihres Ortes erlebbar macht.",
+    enquiry: "Projekt anfragen",
+    demo: "Demo erleben",
+    region: "Deutschland · Österreich · international denkbar",
+    manifestoLabel: "Unsere Haltung",
+    manifesto: "Bilder kann jeder. Wir schaffen Tiefe im Raum.",
+    manifestoText: "Wir inszenieren nicht nur Oberflächen. Wir übersetzen Architektur, Atmosphäre und Gastfreundschaft in digitale Erlebnisse, die Interessenten orientieren, Emotionen wecken und Vertrauen schaffen – bevor sie vor Ort ankommen.",
+    servicesLabel: "Drei Disziplinen. Ein Auftritt.",
+    servicesTitle: "Alles, was Ihr Ort digital verdient.",
+    servicesText: "Einzeln buchbar oder als abgestimmte Gesamtlösung – immer individuell geplant und ohne Standardpakete.",
+    discover: "Mehr erfahren",
+    audiencesLabel: "Für Orte mit Anspruch",
+    audiencesTitle: "Für alle, die mehr als nur Adresse und Ausstattung zeigen möchten.",
+    processLabel: "Persönlich. Präzise. Passend.",
+    processTitle: "Kein Paket von der Stange.",
+    processText: "Wir hören zu, betrachten Ihren Ort und Ihre Ziele und entwickeln daraus eine Lösung, die zu Ihrer Marke passt. Jedes Projekt wird individuell kalkuliert – transparent und ohne günstige Einstiegspakete mit versteckten Grenzen.",
+    cta: "Erzählen Sie uns von Ihrem Ort.",
+    services: [
+      { title: "Virtuelle 3D- & 360°-Rundgänge", text: "Hochwertige Rundgänge, durch die sich Gäste und Interessenten frei bewegen können. Individuell gestaltet, mobil optimiert und nahtlos in Ihren Auftritt integriert." },
+      { title: "Premium-Websites", text: "Individuelle digitale Auftritte für Hotels, Ferienunterkünfte, Immobilien und besondere Gewerbeorte – gestaltet, um Atmosphäre und Qualität zu vermitteln." },
+      { title: "Google-Unternehmensprofile", text: "Professionelle Profile für einen konsistenten Auftritt auf Google und Google Maps – von der Einrichtung über Bildinhalte bis zur laufenden Betreuung." },
+    ],
+    audiences: ["Hotels & Resorts", "Ferienunterkünfte", "Immobilienunternehmen", "Restaurants & Gewerbe", "Architektur & Design"],
+  },
+  en: {
+    seoTitle: "3D tours & premium websites",
+    seoDescription: "High-quality 3D and 360° tours, premium websites and Google Business Profiles for hotels, properties and exceptional places.",
+    eyebrow: "Digital experiences for exceptional places",
+    heroTitle: "Exceptional places deserve an exceptional digital presence.",
+    heroText: "We combine virtual tours, bespoke websites and local visibility into a digital presence that makes the quality of your place tangible.",
+    enquiry: "Discuss your project",
+    demo: "Experience the demo",
+    region: "Germany · Austria · internationally minded",
+    manifestoLabel: "Our philosophy",
+    manifesto: "Anyone can take pictures. We create depth in space.",
+    manifestoText: "We do more than present surfaces. We translate architecture, atmosphere and hospitality into digital experiences that guide, engage and build trust – before guests ever arrive.",
+    servicesLabel: "Three disciplines. One presence.",
+    servicesTitle: "Everything your place deserves online.",
+    servicesText: "Available individually or as one coordinated solution – always tailored, never off the shelf.",
+    discover: "Discover more",
+    audiencesLabel: "For places with character",
+    audiencesTitle: "For everyone who wants to show more than an address and a list of features.",
+    processLabel: "Personal. Precise. Tailored.",
+    processTitle: "No off-the-shelf packages.",
+    processText: "We listen, look at your place and your goals, then create a solution that fits your brand. Every project is quoted individually – transparently and without low-cost packages with hidden limitations.",
+    cta: "Tell us about your place.",
+    services: [
+      { title: "Virtual 3D & 360° tours", text: "High-quality tours that let guests and prospects move freely. Individually designed, mobile-optimised and seamlessly integrated into your digital presence." },
+      { title: "Premium websites", text: "Bespoke digital experiences for hotels, holiday accommodation, properties and remarkable venues – designed to convey atmosphere and quality." },
+      { title: "Google Business Profiles", text: "Professional profiles for a consistent presence on Google and Google Maps – from setup and visual content to ongoing management." },
+    ],
+    audiences: ["Hotels & resorts", "Holiday accommodation", "Property companies", "Restaurants & venues", "Architecture & design"],
+  },
+};
+
+const serviceImages = [tourAsset.url, webAsset.url, googleAsset.url];
+const servicePaths = ["/virtuelle-rundgaenge", "/premium-websites", "/google-unternehmensprofile"];
 
 const Index = () => {
+  const { language } = useLanguage();
+  const t = content[language];
+
   return (
-    <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImage} alt="Moderner Arbeitsplatz" className="h-full w-full object-cover" width={1920} height={1080} />
-          <div className="absolute inset-0 bg-gradient-to-br from-[hsl(210,20%,6%,0.85)] via-[hsl(210,20%,10%,0.75)] to-[hsl(199,56%,20%,0.6)]" />
-        </div>
-        <div className="container relative z-10 flex min-h-[640px] flex-col items-center justify-center py-24 text-center">
+    <Layout>
+      <SEO title={{ de: content.de.seoTitle, en: content.en.seoTitle }} description={{ de: content.de.seoDescription, en: content.en.seoDescription }} />
+
+      <section className="relative isolate min-h-[760px] overflow-hidden bg-hero">
+        <img src={heroAsset.url} alt={language === "de" ? "Hochwertiges Resort mit Pool und Architektur" : "Premium resort with pool and architecture"} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="hero-image-overlay absolute inset-0 -z-10" />
+        <div className="container flex min-h-[760px] flex-col justify-between py-16 lg:py-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="my-auto max-w-4xl py-12"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="mb-6 inline-block rounded-full border border-[hsl(0,0%,100%,0.15)] bg-[hsl(0,0%,100%,0.08)] px-4 py-1.5 text-sm font-medium text-[hsl(0,0%,90%)] backdrop-blur"
-            >
-              Digitale Immobilienlösungen aus einer Hand
-            </motion.div>
-            <h1 className="mb-5 text-4xl font-extrabold tracking-tight text-[hsl(0,0%,100%)] md:text-5xl lg:text-6xl">
-              Intelligente Immobilien-Tools <span className="text-primary">–</span> automatisiert, präzise, lernend
-            </h1>
-            <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-[hsl(0,0%,82%)] md:text-xl">
-              Wir setzen auf KI-basierte Systeme, die mit jedem Auftrag präziser werden. Unsere Tools automatisieren wiederkehrende Aufgaben, lernen kontinuierlich aus realen Projektdaten und entwickeln sich bis zur vollständigen Automatisierung weiter – ohne menschliche Korrektur.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <Button asChild size="lg" className="text-base px-8">
-                <Link to="/kontakt">Jetzt unverbindlich anfragen</Link>
+            <p className="mb-7 text-xs font-medium uppercase tracking-[0.3em] text-primary-foreground/80">{t.eyebrow}</p>
+            <h1 className="text-balance font-display text-4xl font-light leading-[1.12] text-hero-foreground sm:text-5xl lg:text-7xl">{t.heroTitle}</h1>
+            <p className="mt-8 max-w-2xl text-base font-light leading-relaxed text-hero-muted md:text-lg">{t.heroText}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="rounded-full px-7">
+                <Link to="/kontakt">{t.enquiry}<ArrowRight /></Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-[hsl(0,0%,100%,0.25)] bg-[hsl(0,0%,100%,0.08)] text-[hsl(0,0%,100%)] hover:bg-[hsl(0,0%,100%,0.15)] backdrop-blur">
-                <Link to="/grundrissheld">Smart Tools entdecken</Link>
+              <Button asChild size="lg" variant="outline" className="rounded-full border-hero-foreground/35 bg-transparent px-7 text-hero-foreground hover:bg-hero-foreground hover:text-hero">
+                <a href="#demo">{t.demo}<ArrowDown /></a>
               </Button>
             </div>
           </motion.div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }} className="flex flex-col gap-4 border-t border-hero-foreground/20 pt-6 text-xs uppercase tracking-[0.16em] text-hero-muted md:flex-row md:items-center md:justify-between">
+            <span>3D & 360° · Webdesign · Google</span>
+            <span>{t.region}</span>
+          </motion.div>
         </div>
       </section>
 
-      {/* Smart Tools */}
+      <section className="py-24 lg:py-36">
+        <div className="container grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <Reveal><p className="text-xs font-medium uppercase tracking-[0.28em] text-primary">{t.manifestoLabel}</p></Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="max-w-4xl font-display text-4xl font-light leading-[1.18] md:text-6xl">{t.manifesto}</h2>
+            <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">{t.manifestoText}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-t py-20 lg:py-28">
+        <div className="container">
+          <Reveal className="mb-14 grid gap-6 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-primary">{t.servicesLabel}</p>
+              <h2 className="font-display text-3xl font-light md:text-5xl">{t.servicesTitle}</h2>
+            </div>
+            <p className="max-w-lg leading-relaxed text-muted-foreground lg:justify-self-end">{t.servicesText}</p>
+          </Reveal>
+          <div className="grid gap-12 md:grid-cols-3 md:gap-6">
+            {t.services.map((service, index) => (
+              <Reveal key={service.title} delay={index * 0.08} className="group">
+                <Link to={servicePaths[index]} className="block">
+                  <div className="mb-6 overflow-hidden bg-muted">
+                    <img src={serviceImages[index]} alt="" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" loading="lazy" />
+                  </div>
+                  <div className="border-t border-foreground/25 pt-5">
+                    <span className="text-xs text-primary">0{index + 1}</span>
+                    <h3 className="mb-4 mt-4 font-display text-2xl font-light leading-snug">{service.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{service.text}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">{t.discover}<ArrowUpRight className="h-4 w-4" /></span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" className="scroll-mt-24 bg-hero py-20 lg:py-28">
+        <div className="container"><TourEmbed /></div>
+      </section>
+
       <section className="py-20 lg:py-28">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-14 text-center"
-          >
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">Das Herzstück</p>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Smart Tools</h2>
-            <p className="mx-auto max-w-2xl text-muted-foreground">
-              Unsere KI-gestützten Werkzeuge lernen mit jedem Auftrag dazu. Jede Berechnung, jede Digitalisierung fließt als Trainingsdaten in unser Modell ein – mit dem Ziel, wiederkehrende Aufgaben vollständig zu automatisieren und menschliche Nachkontrolle überflüssig zu machen.
-            </p>
-          </motion.div>
-          <div className="grid gap-6 md:grid-cols-3">
-            <ServiceCard
-              icon={Calculator}
-              title="Grundrissheld"
-              description="KI-gestützte BGF-Berechnung nach DIN 277 und CAD-Digitalisierung aus Grundriss-Bildern. Jeder Auftrag verbessert unser Modell – mit persönlicher Endprüfung für höchste Genauigkeit. Ergebnis als professionelles PDF."
-              href="/grundrissheld"
-            />
-            <ServiceCard
-              icon={Search}
-              title="Förder-Held"
-              description="Automatische Auswertung aller passenden Förderprogramme von KfW, BAFA, Landesbanken und Kommunen. Unser System lernt mit jeder Abfrage dazu und liefert immer präzisere Ergebnisse mit Förderhöhe und Antragslinks."
-              href="/foerder-held"
-            />
-            <ServiceCard
-              icon={Wrench}
-              title="Individuelle Tools für Sie"
-              description="Maßgeschneiderte Automatisierungen für Ihre Prozesse – von n8n-Workflows über React-Frontends bis hin zu kompletten Datenbank- und API-Lösungen. Wir entwickeln Tools, die mit Ihren Daten lernen und immer besser werden."
-              href="/individuelle-tools"
-              buttonText="Beratung anfragen"
-              variant="accent"
-            />
-          </div>
+        <div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <Reveal>
+            <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-primary">{t.audiencesLabel}</p>
+            <h2 className="font-display text-3xl font-light leading-tight md:text-4xl">{t.audiencesTitle}</h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            {t.audiences.map((audience, index) => (
+              <div key={audience} className="flex items-center gap-6 border-t border-border py-4 last:border-b">
+                <span className="text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-display text-lg font-light">{audience}</span>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      {/* Immobilien Services */}
-      <section className="border-t bg-secondary/30 py-20 lg:py-28">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-14 text-center"
-          >
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">Alles aus einer Hand</p>
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Immobilien-Services</h2>
-            <p className="mx-auto max-w-2xl text-muted-foreground">
-              Professionelle Dienstleistungen rund um die Immobilienvermarktung – von der Vermessung über die 3D-Tour bis zur fertigen Website. Wir begleiten Sie von der ersten Idee bis zum fertigen Ergebnis.
-            </p>
-          </motion.div>
-          <div className="grid gap-6 md:grid-cols-3">
-            <ServiceCard
-              icon={PenTool}
-              title="Grundriss & BGF"
-              description="CAD-genaue Grundrisse mit optionaler Vor-Ort-Vermessung und BGF-Berechnung nach DIN 277. Professionelle Pläne für Makler, Hausverwaltungen und Energieberater."
-              href="/grundriss-service"
-            />
-            <ServiceCard
-              icon={Camera}
-              title="3D-360°-Tour"
-              description="Immersive 360°-Touren mit der Ricoh Theta X – professionell gehostet auf Panoee. Ideal für Online-Besichtigungen, Exposés und Immobilienportale."
-              href="/3d-tour"
-            />
-            <ServiceCard
-              icon={Globe}
-              title="Immobilien-Website"
-              description="Moderne, individuelle Websites für Ihre Immobilie – inklusive Grundriss, 3D-Tour, Exposé-Texte und Bildergalerie. SEO-optimiert und in wenigen Tagen online."
-              href="/immobilien-website"
-            />
-          </div>
+      <section className="bg-secondary/45 py-20 lg:py-28">
+        <div className="container grid gap-10 lg:grid-cols-2 lg:items-center">
+          <Reveal>
+            <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-primary">{t.processLabel}</p>
+            <h2 className="font-display text-4xl font-light md:text-5xl">{t.processTitle}</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="max-w-xl text-lg font-light leading-relaxed text-muted-foreground">{t.processText}</p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Referenzen */}
-      <section className="py-20 lg:py-28">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-14 text-center"
-          >
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">Portfolio</p>
-            <h2 className="mb-4 text-3xl font-bold">Referenzen</h2>
-            <p className="mx-auto max-w-xl text-muted-foreground">Ausgewählte Beispiele unserer Arbeit – weitere Projekte und Grundriss-Referenzen werden laufend ergänzt.</p>
-          </motion.div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {/* Grundriss Placeholder */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="group overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-lg"
-            >
-              <div className="aspect-video overflow-hidden bg-muted">
-                <img src={tourImage} alt="Grundriss-Projekt" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-              </div>
-              <div className="p-5">
-                <span className="mb-2 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">Grundriss</span>
-                <h3 className="mb-1 font-semibold">Grundriss-Projekt</h3>
-                <p className="text-sm text-muted-foreground">Beispiel wird nachgereicht – Grundriss-Referenzen folgen in Kürze.</p>
-              </div>
-            </motion.div>
-
-            {/* 3D-Tour */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="group overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-lg"
-            >
-              <div className="aspect-video overflow-hidden bg-muted">
-                <iframe
-                  src="https://tour.panoee.net/690b95d2e809147c6889591c/690b97de7ab449737fdb87e0"
-                  title="3D-Tour Beispiel"
-                  className="h-full w-full border-0"
-                  allow="fullscreen"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-5">
-                <span className="mb-2 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">3D-Tour</span>
-                <h3 className="mb-1 font-semibold">360°-Tour Beispiel</h3>
-                <a
-                  href="https://tour.panoee.net/690b95d2e809147c6889591c/690b97de7ab449737fdb87e0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                >
-                  Vollbild öffnen <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Website */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="group overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-lg"
-            >
-              <div className="aspect-video overflow-hidden bg-muted">
-                <img src={websiteImage} alt="SafeCycle Website" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-              </div>
-              <div className="p-5">
-                <span className="mb-2 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">Website</span>
-                <h3 className="mb-1 font-semibold">SafeCycle</h3>
-                <a
-                  href="https://safecycle.team"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                >
-                  safecycle.team besuchen <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        </div>
+      <section className="bg-hero py-24 text-center lg:py-32">
+        <Reveal className="container">
+          <h2 className="mx-auto max-w-4xl font-display text-4xl font-light leading-tight text-hero-foreground md:text-6xl">{t.cta}</h2>
+          <Button asChild size="lg" className="mt-9 rounded-full px-8">
+            <Link to="/kontakt">{t.enquiry}<ArrowRight /></Link>
+          </Button>
+        </Reveal>
       </section>
-
-      {/* CTA */}
-      <section className="border-t bg-primary py-16 lg:py-20">
-        <div className="container text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="mb-4 text-3xl font-bold text-primary-foreground">
-              Haben Sie ein Projekt oder brauchen ein individuelles Tool?
-            </h2>
-            <p className="mb-8 text-primary-foreground/80">
-              Lassen Sie uns sprechen – unverbindlich und kostenfrei. Gemeinsam finden wir die passende Lösung für Ihre Anforderungen.
-            </p>
-            <Button
-              asChild
-              size="lg"
-              variant="secondary"
-              className="text-base font-semibold"
-            >
-              <Link to="/kontakt">
-                Kontakt aufnehmen <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-    </>
+    </Layout>
   );
 };
 

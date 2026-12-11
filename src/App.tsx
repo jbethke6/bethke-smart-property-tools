@@ -1,16 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Layout } from "@/components/Layout";
+import { LanguageProvider } from "@/lib/i18n";
 import Index from "./pages/Index";
-import BgfAssistent from "./pages/BgfAssistent";
-import FoerderCheck from "./pages/FoerderCheck";
-import IndividuelleTools from "./pages/IndividuelleTools";
-import GrundrissService from "./pages/GrundrissService";
 import Tour3D from "./pages/Tour3D";
 import ImmobilienWebsite from "./pages/ImmobilienWebsite";
-import SmartToolsDemo from "./pages/SmartToolsDemo";
+import GoogleProfile from "./pages/GoogleProfile";
+import References from "./pages/References";
+import About from "./pages/About";
 import Kontakt from "./pages/Kontakt";
 import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
@@ -20,29 +18,27 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Layout><Index /></Layout>} />
-          <Route path="/grundrissheld" element={<BgfAssistent />} />
-          <Route path="/bgf-held" element={<BgfAssistent />} />
-          <Route path="/bgf-assistent" element={<BgfAssistent />} />
-          <Route path="/foerder-held" element={<FoerderCheck />} />
-          <Route path="/foerderheld" element={<FoerderCheck />} />
-          <Route path="/foerder-check" element={<FoerderCheck />} />
-          <Route path="/individuelle-tools" element={<IndividuelleTools />} />
-          <Route path="/grundriss-service" element={<GrundrissService />} />
-          <Route path="/3d-tour" element={<Tour3D />} />
-          <Route path="/immobilien-website" element={<ImmobilienWebsite />} />
-          <Route path="/smart-tools-demo" element={<SmartToolsDemo />} />
-          <Route path="/kontakt" element={<Kontakt />} />
-          <Route path="/impressum" element={<Impressum />} />
-          <Route path="/datenschutz" element={<Datenschutz />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <LanguageProvider>
+      <TooltipProvider>
+        <Toaster />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/virtuelle-rundgaenge" element={<Tour3D />} />
+            <Route path="/premium-websites" element={<ImmobilienWebsite />} />
+            <Route path="/google-unternehmensprofile" element={<GoogleProfile />} />
+            <Route path="/referenzen" element={<References />} />
+            <Route path="/ueber-uns" element={<About />} />
+            <Route path="/kontakt" element={<Kontakt />} />
+            <Route path="/impressum" element={<Impressum />} />
+            <Route path="/datenschutz" element={<Datenschutz />} />
+            <Route path="/3d-tour" element={<Navigate to="/virtuelle-rundgaenge" replace />} />
+            <Route path="/immobilien-website" element={<Navigate to="/premium-websites" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </LanguageProvider>
   </QueryClientProvider>
 );
 

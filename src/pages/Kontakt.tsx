@@ -1,64 +1,74 @@
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ContactForm } from "@/components/ContactForm";
-import { motion } from "framer-motion";
-import { Mail, Phone } from "lucide-react";
+import { SEO } from "@/components/SEO";
+import { Reveal } from "@/components/Reveal";
+import { useLanguage } from "@/lib/i18n";
 
-const Kontakt = () => (
-  <Layout>
-    <div className="py-16 lg:py-24">
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12 text-center"
-        >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider text-primary">Kontakt</p>
-          <h1 className="mb-4 text-3xl font-bold md:text-4xl">Sprechen Sie uns an</h1>
-          <p className="mx-auto max-w-xl text-muted-foreground">
-            Beschreiben Sie kurz Ihr Projekt – wir melden uns innerhalb von 24 Stunden mit einem unverbindlichen Angebot.
-          </p>
-        </motion.div>
+const copy = {
+  de: {
+    label: "Kontakt & Projektanfrage",
+    title: "Erzählen Sie uns, was Ihren Ort besonders macht.",
+    intro: "Je mehr wir über Ihr Objekt, Ihre Zielgruppe und Ihre Vorstellungen wissen, desto gezielter können wir Ihr Projekt einordnen. Wir melden uns persönlich mit den nächsten Schritten und einer individuellen Einschätzung.",
+    formLabel: "Ihre Projektanfrage",
+    direct: "Direkter Kontakt",
+    location: "Deutschland & Österreich",
+    expectation: "Was Sie erwarten können",
+    points: ["Persönliche Rückmeldung statt automatisierter Angebotsstrecke", "Individuelle Empfehlung passend zu Ort und Zielsetzung", "Transparente Projektumfänge ohne öffentliche Standardpakete"],
+  },
+  en: {
+    label: "Contact & project enquiry",
+    title: "Tell us what makes your place special.",
+    intro: "The more we know about your property, audience and ambitions, the better we can assess your project. We will reply personally with next steps and an individual assessment.",
+    formLabel: "Your project enquiry",
+    direct: "Direct contact",
+    location: "Germany & Austria",
+    expectation: "What to expect",
+    points: ["A personal reply, not an automated quote", "A tailored recommendation for your place and goals", "Transparent project scopes without generic public packages"],
+  },
+};
 
-        <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-5">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="lg:col-span-3"
-          >
+const Kontakt = () => {
+  const { language } = useLanguage();
+  const t = copy[language];
+
+  return (
+    <Layout>
+      <SEO title={{ de: "Projektanfrage & Kontakt", en: "Project enquiry & contact" }} description={{ de: "Fragen Sie Ihr individuelles Projekt für einen virtuellen Rundgang, eine Premium-Website oder Ihr Google-Unternehmensprofil an.", en: "Enquire about your bespoke virtual tour, premium website or Google Business Profile project." }} />
+      <section className="border-b py-20 lg:py-28">
+        <Reveal className="container">
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.28em] text-primary">{t.label}</p>
+          <h1 className="max-w-4xl font-display text-4xl font-light leading-tight md:text-6xl">{t.title}</h1>
+          <p className="mt-7 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">{t.intro}</p>
+        </Reveal>
+      </section>
+      <section className="py-20 lg:py-28">
+        <div className="container grid gap-16 lg:grid-cols-[1.5fr_0.7fr]">
+          <Reveal>
+            <h2 className="mb-8 font-display text-2xl font-light">{t.formLabel}</h2>
             <ContactForm />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="space-y-6 lg:col-span-2"
-          >
-            <div className="rounded-xl border bg-card p-6">
-              <h3 className="mb-4 font-semibold">Direkt erreichen</h3>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <Mail className="h-4 w-4 text-primary" />
-                  <span>bethke@smartimmo.solutions</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <Phone className="h-4 w-4 text-primary" />
-                  <span>Auf Anfrage</span>
-                </div>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <aside className="space-y-10 lg:sticky lg:top-36">
+              <div className="border-t border-foreground/25 pt-6">
+                <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em]">{t.direct}</h2>
+                <a href="mailto:info@smartimmo.solutions" className="group flex items-start gap-3 text-sm leading-relaxed hover:text-primary">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>info@smartimmo.solutions<ArrowUpRight className="ml-1 inline h-3 w-3" /></span>
+                </a>
+                <div className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>Ortenberger Str. 22<br />63674 Altenstadt<br />{t.location}</span></div>
               </div>
-            </div>
-            <div className="rounded-xl border bg-accent/50 p-6">
-              <h3 className="mb-2 font-semibold">Schnelle Antwort</h3>
-              <p className="text-sm text-muted-foreground">
-                Wir melden uns in der Regel innerhalb von 24 Stunden. Bei dringenden Anfragen nutzen Sie bitte die Telefonnummer.
-              </p>
-            </div>
-          </motion.div>
+              <div className="border-t border-foreground/25 pt-6">
+                <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em]">{t.expectation}</h2>
+                <ol className="space-y-5">
+                  {t.points.map((point, index) => <li key={point} className="flex gap-4 text-sm leading-relaxed text-muted-foreground"><span className="text-primary">0{index + 1}</span>{point}</li>)}
+                </ol>
+              </div>
+            </aside>
+          </Reveal>
         </div>
-      </div>
-    </div>
-  </Layout>
-);
+      </section>
+    </Layout>
+  );
+};
 
 export default Kontakt;
