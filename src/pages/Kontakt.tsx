@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, Users } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ContactForm } from "@/components/ContactForm";
 import { SEO } from "@/components/SEO";
@@ -55,7 +55,7 @@ const Kontakt = () => {
                 <a href="mailto:info@smartimmo.solutions" className="group flex items-start gap-3 text-sm leading-relaxed hover:text-primary">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>info@smartimmo.solutions<ArrowUpRight className="ml-1 inline h-3 w-3" /></span>
                 </a>
-                <div className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>Ortenberger Str. 22<br />63674 Altenstadt<br />{t.location}</span></div>
+                <div className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"><Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{language === "de" ? "Kleines, mobiles Team – wir kommen zu Ihnen." : "A small, mobile team – we come to you."}<br />{t.location}</span></div>
               </div>
               <div className="border-t border-foreground/25 pt-6">
                 <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em]">{t.expectation}</h2>

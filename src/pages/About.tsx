@@ -11,7 +11,7 @@ const copy = {
   de: {
     label: "Über uns",
     title: "Wir gestalten den digitalen ersten Eindruck besonderer Orte.",
-    intro: "SmartImmo Solutions verbindet gestalterischen Anspruch mit technischer Präzision. Wir arbeiten für Hotels, Ferienunterkünfte, Immobilienunternehmen, Restaurants und alle, deren Räumlichkeiten mehr verdienen als eine austauschbare Online-Präsentation.",
+    intro: "Wir sind ein kleines, mobiles Team und verbinden gestalterischen Anspruch mit technischer Präzision. Wir kommen für Aufnahmen und persönliche Termine zu Ihnen und arbeiten für Hotels, Ferienunterkünfte, Immobilienunternehmen, Restaurants und alle, deren Räumlichkeiten mehr verdienen als eine austauschbare Online-Präsentation.",
     imageAlt: "Hochwertig gestalteter Innenraum",
     region: "Unser anfänglicher Fokus liegt auf Deutschland und Österreich. Unsere Marke, Arbeitsweise und digitalen Lösungen sind dabei bewusst international angelegt.",
     principlesLabel: "Woran wir uns messen lassen",
@@ -26,7 +26,7 @@ const copy = {
   en: {
     label: "About us",
     title: "We shape the digital first impression of remarkable places.",
-    intro: "SmartImmo Solutions combines design ambition with technical precision. We work with hotels, holiday accommodation, property companies, restaurants and everyone whose spaces deserve more than a generic online presence.",
+    intro: "We are a small, mobile team combining design ambition with technical precision. We come to you for recordings and personal appointments, working with hotels, holiday accommodation, property companies, restaurants and everyone whose spaces deserve more than a generic online presence.",
     imageAlt: "Beautifully designed interior",
     region: "Our initial focus is on Germany and Austria. Our brand, working methods and digital solutions are deliberately designed to work internationally.",
     principlesLabel: "What we hold ourselves to",

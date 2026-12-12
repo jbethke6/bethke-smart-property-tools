@@ -4,22 +4,18 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/7c8eae15-1470-48a0-8ceb-1ddf732aef62.png";
+import logoAsset from "@/assets/smartimmo-logo.png.asset.json";
 
 const navigation = {
   de: [
     { label: "Start", href: "/" },
-    { label: "Virtuelle Rundgänge", href: "/virtuelle-rundgaenge" },
-    { label: "Premium-Websites", href: "/premium-websites" },
-    { label: "Google-Unternehmensprofile", href: "/google-unternehmensprofile" },
+    { label: "Tour-Bibliothek", href: "/tour-bibliothek" },
     { label: "Referenzen", href: "/referenzen" },
     { label: "Über uns", href: "/ueber-uns" },
   ],
   en: [
     { label: "Home", href: "/" },
-    { label: "Virtual tours", href: "/virtuelle-rundgaenge" },
-    { label: "Premium websites", href: "/premium-websites" },
-    { label: "Google Business Profiles", href: "/google-unternehmensprofile" },
+    { label: "Tour library", href: "/tour-bibliothek" },
     { label: "Showcase", href: "/referenzen" },
     { label: "About us", href: "/ueber-uns" },
   ],
@@ -34,12 +30,12 @@ export function Navbar() {
   useEffect(() => setMobileOpen(false), [location.pathname]);
 
   const languageSwitch = (
-    <div className="flex items-center border border-border text-xs" aria-label="Sprache wählen">
+    <div className="flex items-center border border-hero-foreground/20 text-xs" aria-label="Sprache wählen">
       {(["de", "en"] as const).map((item) => (
         <button
           key={item}
           onClick={() => setLanguage(item)}
-          className={cn("px-2.5 py-1.5 uppercase tracking-wider transition-colors", language === item ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}
+          className={cn("px-2.5 py-1.5 uppercase tracking-wider transition-colors", language === item ? "bg-hero-foreground text-hero" : "text-hero-muted hover:text-hero-foreground")}
           aria-pressed={language === item}
         >
           {item}
@@ -49,20 +45,20 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-lg">
+    <header className="sticky top-0 z-50 border-b border-hero-foreground/10 bg-hero/95 backdrop-blur-lg">
       <div className="container flex h-24 items-center justify-between gap-4">
         <Link to="/" aria-label="smartimmo.solutions – Startseite" className="shrink-0">
-          <img src={logo} alt="smartimmo.solutions" className="-my-2 h-28 w-auto max-w-[210px] object-contain" />
+          <img src={logoAsset.url} alt="smartimmo.solutions" className="-my-2 h-28 w-auto max-w-[220px] object-contain" />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Hauptnavigation">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
           {items.map((item) => (
             <Link
               key={item.href}
               to={item.href}
               className={cn(
-                "whitespace-nowrap text-[13px] font-medium transition-colors hover:text-primary",
-                location.pathname === item.href ? "text-primary" : "text-foreground/75",
+                "whitespace-nowrap text-sm font-medium transition-colors hover:text-primary",
+                location.pathname === item.href ? "text-hero-foreground" : "text-hero-muted",
               )}
             >
               {item.label}
@@ -70,17 +66,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           {languageSwitch}
           <Button asChild size="sm" className="rounded-full px-5">
             <Link to="/kontakt">{language === "de" ? "Projekt anfragen" : "Enquire now"}<ArrowUpRight /></Link>
           </Button>
         </div>
 
-        <div className="flex items-center gap-3 xl:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           {languageSwitch}
           <button
-            className="p-2 text-foreground"
+            className="p-2 text-hero-foreground"
             onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
@@ -92,10 +88,10 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-navigation" className="border-t bg-background xl:hidden" aria-label="Mobile Navigation">
+        <nav id="mobile-navigation" className="border-t border-hero-foreground/10 bg-hero lg:hidden" aria-label="Mobile Navigation">
           <div className="container flex flex-col py-5">
             {items.map((item, index) => (
-              <Link key={item.href} to={item.href} className="flex items-center justify-between border-b py-4 text-lg font-light">
+              <Link key={item.href} to={item.href} className="flex items-center justify-between border-b border-hero-foreground/10 py-4 text-lg font-light text-hero-foreground">
                 <span>{item.label}</span><span className="text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
               </Link>
             ))}

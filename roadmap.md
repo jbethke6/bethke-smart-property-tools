@@ -7,3 +7,7 @@
 - [ ] Neue Leistungs-, Referenz-, Über-uns- und Kontaktseiten erstellen; alte Angebote öffentlich entfernen
 - [ ] Kontaktanfrage um alle Projektinformationen erweitern
 - [ ] Metadaten ohne Personennamen aktualisieren und zentrale Abläufe im Browser prüfen
+- [ ] Neues weißes Logo, dunklen Header und reduzierte Navigation umsetzen
+- [ ] Adresse öffentlich entfernen, mobiles kleines Team und diskrete Initiativbewerbungen darstellen
+- [ ] Interaktive Tour-Bibliothek mit Globus, Zoom und Standortmarkern aufbauen
+- [ ] Reale Tour-Links und Aufnahmeorte in die Bibliothek übernehmen (wartet auf Nutzerliste)

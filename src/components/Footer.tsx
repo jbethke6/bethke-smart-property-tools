@@ -1,54 +1,56 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import logo from "@/assets/7c8eae15-1470-48a0-8ceb-1ddf732aef62.png";
+import logoAsset from "@/assets/smartimmo-logo.png.asset.json";
 
 const copy = {
   de: {
-    claim: "Digitale Erlebnisse für außergewöhnliche Orte – hochwertig geplant, präzise umgesetzt.",
+    claim: "Ein kleines, mobiles Team für besondere digitale Erlebnisse. Wir kommen zu Ihnen – in Deutschland und Österreich.",
     services: "Leistungen",
-    company: "Unternehmen",
+    company: "Entdecken",
     contact: "Kontakt",
     tours: "Virtuelle Rundgänge",
     websites: "Premium-Websites",
     google: "Google-Unternehmensprofile",
     about: "Über uns",
     references: "Referenzen & Demo",
-    legal: "Rechtliches",
+    library: "Globale Tour-Bibliothek",
     cookies: "Cookie-Einstellungen",
     rights: "Alle Rechte vorbehalten.",
+    initiative: "Initiativ",
   },
   en: {
-    claim: "Digital experiences for exceptional places – thoughtfully designed and precisely delivered.",
+    claim: "A small, mobile team creating remarkable digital experiences. We come to you – across Germany and Austria.",
     services: "Services",
-    company: "Company",
+    company: "Explore",
     contact: "Contact",
     tours: "Virtual tours",
     websites: "Premium websites",
     google: "Google Business Profiles",
     about: "About us",
     references: "Showcase & demo",
-    legal: "Legal",
+    library: "Global tour library",
     cookies: "Cookie settings",
     rights: "All rights reserved.",
+    initiative: "Speculative applications",
   },
 };
 
 export function Footer() {
   const { language } = useLanguage();
   const t = copy[language];
-  const linkClass = "block text-sm leading-relaxed text-muted-foreground transition-colors hover:text-primary";
+  const linkClass = "block text-sm leading-relaxed text-hero-muted transition-colors hover:text-hero-foreground";
 
   return (
-    <footer className="border-t bg-secondary/30">
+    <footer className="border-t border-hero-foreground/10 bg-hero">
       <div className="container py-16 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr]">
           <div>
-            <img src={logo} alt="smartimmo.solutions" className="-ml-3 -mt-5 h-28 w-auto max-w-[240px] object-contain" />
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{t.claim}</p>
+            <img src={logoAsset.url} alt="smartimmo.solutions" className="-ml-2 -mt-7 h-32 w-auto max-w-[240px] object-contain" />
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-hero-muted">{t.claim}</p>
           </div>
           <div>
-            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">{t.services}</h2>
+            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-hero-foreground">{t.services}</h2>
             <div className="space-y-3">
               <Link to="/virtuelle-rundgaenge" className={linkClass}>{t.tours}</Link>
               <Link to="/premium-websites" className={linkClass}>{t.websites}</Link>
@@ -56,24 +58,26 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">{t.company}</h2>
+            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-hero-foreground">{t.company}</h2>
             <div className="space-y-3">
-              <Link to="/ueber-uns" className={linkClass}>{t.about}</Link>
+              <Link to="/tour-bibliothek" className={linkClass}>{t.library}</Link>
               <Link to="/referenzen" className={linkClass}>{t.references}</Link>
+              <Link to="/ueber-uns" className={linkClass}>{t.about}</Link>
               <Link to="/kontakt" className={linkClass}>{t.contact}</Link>
             </div>
           </div>
           <div>
-            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">{t.contact}</h2>
-            <a href="mailto:info@smartimmo.solutions" className="group inline-flex items-center gap-2 text-sm text-foreground hover:text-primary">
+            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-hero-foreground">{t.contact}</h2>
+            <a href="mailto:info@smartimmo.solutions" className="group inline-flex items-center gap-2 text-sm text-hero-foreground hover:text-primary">
               info@smartimmo.solutions <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Ortenberger Str. 22<br />63674 Altenstadt<br />{language === "de" ? "Deutschland" : "Germany"}</p>
+            <p className="mt-4 text-sm leading-relaxed text-hero-muted">{language === "de" ? "Vor-Ort-Termine nach Vereinbarung" : "On-site appointments by arrangement"}</p>
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-5 border-t pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-5 border-t border-hero-foreground/10 pt-6 text-xs text-hero-muted md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} SmartImmo Solutions. {t.rights}</p>
           <div className="flex flex-wrap items-center gap-5">
+            <a href={`mailto:info@smartimmo.solutions?subject=${encodeURIComponent("Initiativbewerbung")}`} className="text-hero-muted/65 hover:text-primary">{t.initiative}</a>
             <Link to="/impressum" className="hover:text-primary">{language === "de" ? "Impressum" : "Legal notice"}</Link>
             <Link to="/datenschutz" className="hover:text-primary">{language === "de" ? "Datenschutz" : "Privacy"}</Link>
             <button className="hover:text-primary" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}>{t.cookies}</button>

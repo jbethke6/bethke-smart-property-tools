@@ -8,6 +8,7 @@ import Tour3D from "./pages/Tour3D";
 import ImmobilienWebsite from "./pages/ImmobilienWebsite";
 import GoogleProfile from "./pages/GoogleProfile";
 import References from "./pages/References";
+import TourLibrary from "./pages/TourLibrary";
 import About from "./pages/About";
 import Kontakt from "./pages/Kontakt";
 import Impressum from "./pages/Impressum";
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="/premium-websites" element={<ImmobilienWebsite />} />
             <Route path="/google-unternehmensprofile" element={<GoogleProfile />} />
             <Route path="/referenzen" element={<References />} />
+            <Route path="/tour-bibliothek" element={<TourLibrary />} />
             <Route path="/ueber-uns" element={<About />} />
             <Route path="/kontakt" element={<Kontakt />} />
             <Route path="/impressum" element={<Impressum />} />
