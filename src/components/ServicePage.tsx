@@ -72,7 +72,7 @@ export function ServicePage(props: ServicePageProps) {
         </div>
       </section>
 
-      {children}
+      {props.children}
 
       <section className="border-y bg-secondary/45 py-20 lg:py-28">
         <div className="container">

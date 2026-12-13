@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import maplibreWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useLanguage } from "@/lib/i18n";
@@ -30,7 +30,6 @@ export function TourGlobe({ selectedId, onSelect }: TourGlobeProps) {
         zoom: 1.25,
         minZoom: 0.8,
         maxZoom: 12,
-        projection: { type: "globe" },
         attributionControl: { compact: true },
       });
     } catch {
@@ -39,6 +38,7 @@ export function TourGlobe({ selectedId, onSelect }: TourGlobeProps) {
     }
 
     mapRef.current = map;
+    map.on("style.load", () => map.setProjection({ type: "globe" }));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     map.dragRotate.disable();
     map.touchZoomRotate.enable();
