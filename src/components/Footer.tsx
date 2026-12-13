@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import logoAsset from "@/assets/smartimmo-logo.png.asset.json";
+import logoAsset from "@/assets/smartimmo-wordmark.png.asset.json";
 
 const copy = {
   de: {
@@ -46,7 +46,7 @@ export function Footer() {
       <div className="container py-16 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr]">
           <div>
-            <img src={logoAsset.url} alt="smartimmo.solutions" className="-ml-2 -mt-7 h-32 w-auto max-w-[240px] object-contain" />
+            <img src={logoAsset.url} alt="smartimmo.solutions" className="-mt-7 h-32 w-full max-w-[300px] object-contain" />
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-hero-muted">{t.claim}</p>
           </div>
           <div>

@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/smartimmo-logo.png.asset.json";
+import logoAsset from "@/assets/smartimmo-wordmark.png.asset.json";
 
 const navigation = {
   de: [
@@ -48,7 +48,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-hero-foreground/10 bg-hero/95 backdrop-blur-lg">
       <div className="container flex h-24 items-center justify-between gap-4">
         <Link to="/" aria-label="smartimmo.solutions – Startseite" className="shrink-0">
-          <img src={logoAsset.url} alt="smartimmo.solutions" className="-my-2 h-28 w-auto max-w-[220px] object-contain" />
+          <img src={logoAsset.url} alt="smartimmo.solutions" className="h-28 w-[190px] object-contain sm:w-[280px]" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
