@@ -8,7 +8,6 @@ import { TourGlobe } from "@/components/TourGlobe";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
 import { virtualTours, type VirtualTour } from "@/lib/tours";
-import previewAsset from "@/assets/interior-tour.jpg.asset.json";
 
 const copy = {
   de: {
@@ -142,7 +141,7 @@ const TourLibrary = () => {
                   </>
                 ) : (
                   <>
-                    <img src={previewAsset.url} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                    <img src={selected.previewImage} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
                     <div className="absolute inset-0 bg-hero/45" />
                     <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
                       <Button size="lg" className="h-14 rounded-full px-8" onClick={() => setLoadTour(true)}><Play className="fill-current" />{t.load}</Button>

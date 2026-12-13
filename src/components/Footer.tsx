@@ -3,6 +3,13 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import logoAsset from "@/assets/smartimmo-wordmark.png.asset.json";
 
+// Erst nach dem Eintragen der echten Profil-URLs werden die Links sichtbar.
+const socialLinks = [
+  { label: "Instagram", url: "" },
+  { label: "Pinterest", url: "" },
+];
+const visibleSocialLinks = socialLinks.filter(({ url }) => url.trim());
+
 const copy = {
   de: {
     claim: "Ein kleines, mobiles Team für besondere digitale Erlebnisse. Wir kommen zu Ihnen – in Deutschland und Österreich.",
@@ -72,6 +79,18 @@ export function Footer() {
               info@smartimmo.solutions <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-hero-muted">{language === "de" ? "Vor-Ort-Termine nach Vereinbarung" : "On-site appointments by arrangement"}</p>
+            {visibleSocialLinks.length > 0 && (
+              <div className="mt-6">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-hero-foreground">Raundhausblick</p>
+                <div className="flex flex-wrap gap-4">
+                  {visibleSocialLinks.map(({ label, url }) => (
+                    <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-hero-muted transition-colors hover:text-primary">
+                      {label}<ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-5 border-t border-hero-foreground/10 pt-6 text-xs text-hero-muted md:flex-row md:items-center md:justify-between">

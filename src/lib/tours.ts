@@ -1,10 +1,13 @@
+import previewAsset from "@/assets/interior-tour.jpg.asset.json";
+
 export type VirtualTour = {
   id: string;
   title: string;
   location: { de: string; en: string };
   description: { de: string; en: string };
-  coordinates: [number, number];
+  coordinates: [number, number]; // [Längengrad, Breitengrad]
   url: string;
+  previewImage: string;
   demo?: boolean;
 };
 
@@ -19,6 +22,7 @@ export const virtualTours: VirtualTour[] = [
     },
     coordinates: [121.045, 14.55],
     url: "https://tour.panoee.net/bgcpremiumcondo/outsideelevator",
+    previewImage: previewAsset.url,
     demo: true,
   },
 ];
