@@ -1,4 +1,5 @@
-import previewAsset from "@/assets/interior-tour.jpg.asset.json";
+import previewAssetSrc from "@/assets/interior-tour.jpg";
+const previewAsset = { url: previewAssetSrc };
 
 export type VirtualTour = {
   id: string;

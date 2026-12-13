@@ -5,7 +5,8 @@ import { SEO } from "@/components/SEO";
 import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-import aboutAsset from "@/assets/interior-about.jpg.asset.json";
+import aboutAssetSrc from "@/assets/interior-about.jpg";
+const aboutAsset = { url: aboutAssetSrc };
 
 const copy = {
   de: {

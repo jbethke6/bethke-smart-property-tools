@@ -1,6 +1,7 @@
 import { ServicePage } from "@/components/ServicePage";
 import { useLanguage } from "@/lib/i18n";
-import googleAsset from "@/assets/hotel-google.jpg.asset.json";
+import googleAssetSrc from "@/assets/hotel-google.jpg";
+const googleAsset = { url: googleAssetSrc };
 
 const content = {
   de: {

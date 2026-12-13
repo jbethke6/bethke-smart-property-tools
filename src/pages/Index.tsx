@@ -7,10 +7,14 @@ import { Reveal } from "@/components/Reveal";
 import { TourEmbed } from "@/components/TourEmbed";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-import heroAsset from "@/assets/hero-resort.jpg.asset.json";
-import tourAsset from "@/assets/interior-tour.jpg.asset.json";
-import webAsset from "@/assets/architecture-web.jpg.asset.json";
-import googleAsset from "@/assets/hotel-google.jpg.asset.json";
+import heroAssetSrc from "@/assets/hero-resort.jpg";
+const heroAsset = { url: heroAssetSrc };
+import tourAssetSrc from "@/assets/interior-tour.jpg";
+const tourAsset = { url: tourAssetSrc };
+import webAssetSrc from "@/assets/architecture-web.jpg";
+const webAsset = { url: webAssetSrc };
+import googleAssetSrc from "@/assets/hotel-google.jpg";
+const googleAsset = { url: googleAssetSrc };
 
 const content = {
   de: {

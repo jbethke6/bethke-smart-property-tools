@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, Expand, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
-import previewAsset from "@/assets/interior-tour.jpg.asset.json";
+import previewAssetSrc from "@/assets/interior-tour.jpg";
+const previewAsset = { url: previewAssetSrc };
 
 const TOUR_URL = "https://tour.panoee.net/bgcpremiumcondo/outsideelevator";
 

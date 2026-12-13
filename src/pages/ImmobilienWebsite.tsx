@@ -1,6 +1,7 @@
 import { ServicePage } from "@/components/ServicePage";
 import { useLanguage } from "@/lib/i18n";
-import webAsset from "@/assets/architecture-web.jpg.asset.json";
+import webAssetSrc from "@/assets/architecture-web.jpg";
+const webAsset = { url: webAssetSrc };
 
 const content = {
   de: {

@@ -1,7 +1,8 @@
 import { ServicePage } from "@/components/ServicePage";
 import { TourEmbed } from "@/components/TourEmbed";
 import { useLanguage } from "@/lib/i18n";
-import tourAsset from "@/assets/interior-tour.jpg.asset.json";
+import tourAssetSrc from "@/assets/interior-tour.jpg";
+const tourAsset = { url: tourAssetSrc };
 
 const content = {
   de: {

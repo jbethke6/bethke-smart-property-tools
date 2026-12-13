@@ -4,7 +4,8 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/smartimmo-wordmark.png.asset.json";
+import logoAssetSrc from "@/assets/smartimmo-wordmark.webp";
+const logoAsset = { url: logoAssetSrc };
 
 const navigation = {
   de: [

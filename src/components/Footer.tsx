@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import logoAsset from "@/assets/smartimmo-wordmark.png.asset.json";
+import logoAssetSrc from "@/assets/smartimmo-wordmark.webp";
+const logoAsset = { url: logoAssetSrc };
 
 // Erst nach dem Eintragen der echten Profil-URLs werden die Links sichtbar.
 const socialLinks = [
