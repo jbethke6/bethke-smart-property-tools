@@ -34,7 +34,7 @@ export function TourGlobe({ selectedId, onSelect }: TourGlobeProps) {
         center: [121, 20],
         zoom: 1.25,
         minZoom: 0.8,
-        maxZoom: 12,
+        maxZoom: 18,
         attributionControl: { compact: true },
       });
     } catch {
@@ -65,8 +65,27 @@ export function TourGlobe({ selectedId, onSelect }: TourGlobeProps) {
       }
       if (map.getLayer("water")) {
         const ocean = getComputedStyle(containerRef.current!).getPropertyValue("--tour-ocean").trim();
-        map.setPaintProperty("water", "fill-color", `hsl(${ocean.split(/\s+/).join(", ")})`);
+        const oceanColor = `hsl(${ocean.split(/\s+/).join(", ")})`;
+        map.setPaintProperty("water", "fill-color", oceanColor);
+        if (map.getLayer("waterway")) map.setPaintProperty("waterway", "line-color", oceanColor);
       }
+      // Keep real place labels progressively visible, even if a dot sprite fails.
+      const placeLabels = [
+        { id: "label_city", minZoom: 3, size: 13 },
+        { id: "label_city_capital", minZoom: 3, size: 14 },
+        { id: "label_town", minZoom: 6, size: 12 },
+        { id: "label_village", minZoom: 9, size: 11 },
+      ];
+      placeLabels.forEach(({ id, minZoom, size }) => {
+        if (!map.getLayer(id)) return;
+        map.setLayerZoomRange(id, minZoom, 24);
+        map.setLayoutProperty(id, "visibility", "visible");
+        map.setLayoutProperty(id, "icon-optional", true);
+        map.setLayoutProperty(id, "text-size", ["interpolate", ["linear"], ["zoom"], minZoom, size, 14, size + 5]);
+        map.setPaintProperty(id, "text-color", "hsl(204, 31%, 12%)");
+        map.setPaintProperty(id, "text-halo-color", "rgba(255, 255, 255, 0.95)");
+        map.setPaintProperty(id, "text-halo-width", 1.5);
+      });
     });
     map.on("load", () => {
       setLoaded(true);
