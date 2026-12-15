@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
-import maplibreWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import maplibreWorker from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useLanguage } from "@/lib/i18n";
 import { virtualTours, type VirtualTour } from "@/lib/tours";
